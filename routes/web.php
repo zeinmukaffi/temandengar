@@ -9,6 +9,7 @@ use App\Http\Controllers\CounselorProfileController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\JournalController;
 use App\Http\Controllers\MoodCheckinController;
+use App\Http\Controllers\NalaChatController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -119,6 +120,13 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/notifications/read-all', [\App\Http\Controllers\NotificationController::class, 'readAll'])
         ->name('notifications.read-all');
+
+    Route::post('/nala-chat', [NalaChatController::class, 'send'])->name('nala.chat.send');
+    Route::post('/nala-chat/reset', [NalaChatController::class, 'reset'])->name('nala.chat.reset');
+    Route::post('/nala-chat', [NalaChatController::class, 'send'])->name('nala.chat.send');
+    Route::post('/nala-chat/reset', [NalaChatController::class, 'reset'])->name('nala.chat.reset');
+    Route::post('/nala-chat/draft-journal', [NalaChatController::class, 'draftJournal'])->name('nala.chat.draft');
+
     /*
     |--------------------------------------------------------------------------
     | Pencerita Routes

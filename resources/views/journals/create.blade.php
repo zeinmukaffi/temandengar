@@ -35,7 +35,8 @@
                         </label>
                         <input type="text" id="title" name="title"
                             class="form-control @error('title') is-invalid @enderror"
-                            placeholder="Beri judul untuk ceritamu" value="{{ old('title') }}" maxlength="160">
+                            placeholder="Beri judul untuk ceritamu"
+                            value="{{ old('title', session('nala_journal_draft.title')) }}" maxlength="160">
                         @error('title')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -202,7 +203,7 @@
 
                         <textarea name="content" id="content" rows="12" maxlength="20000"
                             class="form-control td-writing-textarea @error('content') is-invalid @enderror"
-                            placeholder="Mulailah menulis dari mana pun yang kamu mau..." required>{{ old('content') }}</textarea>
+                            placeholder="Mulailah menulis dari mana pun yang kamu mau..." required>{{ old('content', session('nala_journal_draft.content')) }}</textarea>
 
                         @error('content')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -331,99 +332,99 @@
     @push('scripts')
         <script>
             (() => {
-                const form = document.getElementById('journalCreateForm');
-                const overlay = document.getElementById('journalLoadingOverlay');
-                const entryType = document.getElementById('entry_type');
-                const guidedSection = document.getElementById('guidedWritingSection');
-                const contentField = document.getElementById('content');
-                const contentLabel = document.getElementById('contentLabel');
-                const contentHelp = document.getElementById('contentHelp');
-                const guidedTips = document.getElementById('guidedWritingTips');
-                const freeTips = document.getElementById('freeWritingTips');
-                const guidedMessage = document.getElementById('guidedValidationMessage');
-                const rebuildButton = document.getElementById('rebuildGuidedStory');
-                const contentCharCount = document.getElementById('contentCharCount');
-                const contentCounterWrapper = document.getElementById('contentCounterWrapper');
-                const contentModeLabel = document.querySelector('.td-content-mode-label');
+                    const form = document.getElementById('journalCreateForm');
+                    const overlay = document.getElementById('journalLoadingOverlay');
+                    const entryType = document.getElementById('entry_type');
+                    const guidedSection = document.getElementById('guidedWritingSection');
+                    const contentField = document.getElementById('content');
+                    const contentLabel = document.getElementById('contentLabel');
+                    const contentHelp = document.getElementById('contentHelp');
+                    const guidedTips = document.getElementById('guidedWritingTips');
+                    const freeTips = document.getElementById('freeWritingTips');
+                    const guidedMessage = document.getElementById('guidedValidationMessage');
+                    const rebuildButton = document.getElementById('rebuildGuidedStory');
+                    const contentCharCount = document.getElementById('contentCharCount');
+                    const contentCounterWrapper = document.getElementById('contentCounterWrapper');
+                    const contentModeLabel = document.querySelector('.td-content-mode-label');
 
-                if (!form || !overlay || !entryType || !contentField) return;
+                    if (!form || !overlay || !entryType || !contentField) return;
 
-                let isSubmitting = false;
-                let contentManuallyEdited = contentField.value.trim().length > 0;
+                    let isSubmitting = false;
+                    let contentManuallyEdited = contentField.value.trim().length > 0;
 
-                function updateContentCounter() {
-                    if (!contentCharCount || !contentCounterWrapper) return;
-                    const totalCharacters = contentField.value.length;
-                    contentCharCount.textContent = totalCharacters.toLocaleString('id-ID');
+                    function updateContentCounter() {
+                        if (!contentCharCount || !contentCounterWrapper) return;
+                        const totalCharacters = contentField.value.length;
+                        contentCharCount.textContent = totalCharacters.toLocaleString('id-ID');
 
-                    const isNearLimit = totalCharacters >= 19000;
-                    const isAtLimit = totalCharacters >= 20000;
+                        const isNearLimit = totalCharacters >= 19000;
+                        const isAtLimit = totalCharacters >= 20000;
 
-                    contentCounterWrapper.classList.toggle('is-near-limit', isNearLimit && !isAtLimit);
-                    contentCounterWrapper.classList.toggle('is-at-limit', isAtLimit);
-                }
-
-                const submitButtons = form.querySelectorAll('[data-journal-submit]');
-                const guidedFields = Array.from(form.querySelectorAll('[data-guided-answer]'));
-
-                function addFinalPunctuation(value) {
-                    const text = value.trim();
-                    if (!text) return '';
-                    return /[.!?…]$/.test(text) ? text : `${text}.`;
-                }
-
-                function buildGuidedStory() {
-                    const [today, burden, feeling, support] = guidedFields.map(field => field.value.trim());
-                    const paragraphs = [];
-
-                    if (today) paragraphs.push(addFinalPunctuation(today));
-                    if (burden) paragraphs.push(
-                        `Hal lain yang cukup membebani pikiranku adalah ${addFinalPunctuation(burden)}`);
-                    if (feeling) paragraphs.push(
-                        `Saat menghadapi situasi tersebut, perasaan yang muncul adalah ${addFinalPunctuation(feeling)}`);
-                    if (support) paragraphs.push(`Saat ini, hal yang aku butuhkan adalah ${addFinalPunctuation(support)}`);
-
-                    return paragraphs.join('\n\n');
-                }
-
-                function refreshGuidedStory(force = false) {
-                    if (entryType.value !== 'guided') return;
-
-                    const hasAnswer = guidedFields.some(field => field.value.trim() !== '');
-                    if (!hasAnswer) {
-                        if (guidedMessage) {
-                            guidedMessage.textContent = 'Isi setidaknya satu jawaban sebelum menyimpan jurnal.';
-                            guidedMessage.hidden = false;
-                        }
-                        return false;
+                        contentCounterWrapper.classList.toggle('is-near-limit', isNearLimit && !isAtLimit);
+                        contentCounterWrapper.classList.toggle('is-at-limit', isAtLimit);
                     }
 
-                    if (!contentManuallyEdited || force) {
-                        const story = buildGuidedStory();
-                        if (story.length > 20000) {
+                    const submitButtons = form.querySelectorAll('[data-journal-submit]');
+                    const guidedFields = Array.from(form.querySelectorAll('[data-guided-answer]'));
+
+                    function addFinalPunctuation(value) {
+                        const text = value.trim();
+                        if (!text) return '';
+                        return /[.!?…]$/.test(text) ? text : `${text}.`;
+                    }
+
+                    function buildGuidedStory() {
+                        const [today, burden, feeling, support] = guidedFields.map(field => field.value.trim());
+                        const paragraphs = [];
+
+                        if (today) paragraphs.push(addFinalPunctuation(today));
+                        if (burden) paragraphs.push(
+                            `Hal lain yang cukup membebani pikiranku adalah ${addFinalPunctuation(burden)}`);
+                        if (feeling) paragraphs.push(
+                            `Saat menghadapi situasi tersebut, perasaan yang muncul adalah ${addFinalPunctuation(feeling)}`);
+                        if (support) paragraphs.push(`Saat ini, hal yang aku butuhkan adalah ${addFinalPunctuation(support)}`);
+
+                        return paragraphs.join('\n\n');
+                    }
+
+                    function refreshGuidedStory(force = false) {
+                        if (entryType.value !== 'guided') return;
+
+                        const hasAnswer = guidedFields.some(field => field.value.trim() !== '');
+                        if (!hasAnswer) {
                             if (guidedMessage) {
-                                guidedMessage.textContent =
-                                    'Cerita hasil susunan melebihi 20.000 karakter. Ringkas jawabanmu.';
+                                guidedMessage.textContent = 'Isi setidaknya satu jawaban sebelum menyimpan jurnal.';
                                 guidedMessage.hidden = false;
                             }
                             return false;
                         }
 
-                        contentField.value = story;
-                        contentManuallyEdited = false;
-                        updateContentCounter();
+                        if (!contentManuallyEdited || force) {
+                            const story = buildGuidedStory();
+                            if (story.length > 20000) {
+                                if (guidedMessage) {
+                                    guidedMessage.textContent =
+                                        'Cerita hasil susunan melebihi 20.000 karakter. Ringkas jawabanmu.';
+                                    guidedMessage.hidden = false;
+                                }
+                                return false;
+                            }
+
+                            contentField.value = story;
+                            contentManuallyEdited = false;
+                            updateContentCounter();
+                        }
+
+                        if (guidedMessage) guidedMessage.hidden = true;
+                        return true;
                     }
 
-                    if (guidedMessage) guidedMessage.hidden = true;
-                    return true;
-                }
+                    function animateSectionReveal(elements) {
+                        if (typeof gsap === 'undefined') return;
+                        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-                function animateSectionReveal(elements) {
-                    if (typeof gsap === 'undefined') return;
-                    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-                    gsap.fromTo(
-                        elements, {}
+                        gsap.fromTo(
+                            elements, {}
                             opacity: 0,
                             y: 12
                         }, {
@@ -485,9 +486,8 @@
                     refreshGuidedStory(true);
                 });
 
-                entryType.addEventListener('change', () => toggleWritingMode(true));
-                toggleWritingMode(false);
-                updateContentCounter();
+                entryType.addEventListener('change', () => toggleWritingMode(true)); toggleWritingMode(
+                    false); updateContentCounter();
 
                 form.addEventListener('submit', (event) => {
                     if (isSubmitting) {
