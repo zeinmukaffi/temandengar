@@ -43,15 +43,15 @@
 
     {{-- Header --}}
     <div class="mb-4">
-        <a href="{{ route('counselor.consultations.index') }}" class="td-back-link text-decoration-none">
+        <a href="{{ route('counselor.consultations.index') }}" class="td-back-link text-decoration-none td-fade-up">
             <span aria-hidden="true">&larr;</span>
             Kembali ke Permintaan Konsultasi
         </a>
 
         <div class="mt-3">
-            <span class="td-section-eyebrow">TINJAUAN SESI</span>
-            <h3 class="fw-bold mt-1 mb-1">Detail Permintaan</h3>
-            <p class="text-td-muted mb-0">
+            <span class="td-section-eyebrow d-inline-block td-fade-up">TINJAUAN SESI</span>
+            <h3 class="fw-bold mt-1 mb-1 td-reveal-words">Detail Permintaan</h3>
+            <p class="text-td-muted mb-0 td-fade-up">
                 Baca informasi yang disampaikan Pencerita sebelum menentukan keputusan.
             </p>
         </div>
@@ -77,9 +77,9 @@
         <div class="col-lg-8 d-flex flex-column gap-4">
 
             {{-- Card 1: Informasi Permintaan --}}
-            <section class="td-card consultation-compact-card">
+            <section class="td-card consultation-compact-card td-fade-up">
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-                    <h4 class="fw-bold mb-0">{{ $consultation->topic }}</h4>
+                    <h4 class="fw-bold mb-0 td-reveal-words">{{ $consultation->topic }}</h4>
 
                     <span class="td-status-pill td-status-pill--{{ $status['pill'] }}">
                         {{ $status['label'] }}
@@ -153,112 +153,114 @@
             </section>
 
             {{-- Card 2: Materi yang Dibagikan --}}
-            <section class="td-card consultation-compact-card">
+            <section class="td-card consultation-compact-card td-fade-up">
                 <span class="td-section-eyebrow mb-1">PERSETUJUAN PENCERITA</span>
-                <h5 class="fw-bold mb-1">Materi yang Dibagikan</h5>
+                <h5 class="fw-bold mb-1 td-reveal-words">Materi yang Dibagikan</h5>
                 <p class="text-td-muted small mb-4">
                     Bagian ini hanya menampilkan materi yang telah disetujui secara eksplisit oleh Pencerita.
                 </p>
 
-                {{-- Jurnal yang disetujui --}}
-                @if ($sharedJournal)
-                    <div class="td-shared-material-box td-shared-material-box--active mb-3">
-                        <span class="td-status-pill td-status-pill--success mb-2">
-                            Jurnal Diizinkan untuk Dibagikan
-                        </span>
+                <div class="td-stagger-group">
+                    {{-- Jurnal yang disetujui --}}
+                    @if ($sharedJournal)
+                        <div class="td-shared-material-box td-shared-material-box--active mb-3 td-stagger-item">
+                            <span class="td-status-pill td-status-pill--success mb-2">
+                                Jurnal Diizinkan untuk Dibagikan
+                            </span>
 
-                        <h6 class="fw-bold mb-2">
-                            {{ $sharedJournal['title'] ?? 'Catatan Pribadi' }}
-                        </h6>
+                            <h6 class="fw-bold mb-2">
+                                {{ $sharedJournal['title'] ?? 'Catatan Pribadi' }}
+                            </h6>
 
-                        <div class="text-td-muted small" style="line-height: 1.85;">
-                            {{ $sharedJournal['content'] ?? '' }}</div>
-                    </div>
-                @else
-                    <div class="td-shared-material-box mb-3">
-                        <p class="text-td-muted small mb-0">
-                            @if ($consultation->share_journal)
-                                Snapshot jurnal tidak tersedia untuk permintaan ini.
-                            @else
-                                Pencerita tidak memberikan izin untuk membagikan isi jurnal.
+                            <div class="text-td-muted small" style="line-height: 1.85;">
+                                {{ $sharedJournal['content'] ?? '' }}</div>
+                        </div>
+                    @else
+                        <div class="td-shared-material-box mb-3 td-stagger-item">
+                            <p class="text-td-muted small mb-0">
+                                @if ($consultation->share_journal)
+                                    Snapshot jurnal tidak tersedia untuk permintaan ini.
+                                @else
+                                    Pencerita tidak memberikan izin untuk membagikan isi jurnal.
+                                @endif
+                            </p>
+                        </div>
+                    @endif
+
+                    {{-- AI Reflection yang disetujui --}}
+                    @if ($sharedReflection)
+                        <div class="td-shared-material-box td-shared-material-box--active td-stagger-item">
+                            <span class="td-status-pill td-status-pill--success mb-3">
+                                AI Reflection Diizinkan untuk Dibagikan
+                            </span>
+
+                            @if ($sharedReflection['summary'] ?? '')
+                                <section class="mb-3">
+                                    <h6 class="fw-bold small text-td-primary mb-1">Ringkasan Cerita</h6>
+                                    <p class="small mb-0" style="line-height: 1.75;">
+                                        {{ $sharedReflection['summary'] ?? '' }}
+                                    </p>
+                                </section>
                             @endif
-                        </p>
-                    </div>
-                @endif
 
-                {{-- AI Reflection yang disetujui --}}
-                @if ($sharedReflection)
-                    <div class="td-shared-material-box td-shared-material-box--active">
-                        <span class="td-status-pill td-status-pill--success mb-3">
-                            AI Reflection Diizinkan untuk Dibagikan
-                        </span>
-
-                        @if ($sharedReflection['summary'] ?? '')
-                            <section class="mb-3">
-                                <h6 class="fw-bold small text-td-primary mb-1">Ringkasan Cerita</h6>
-                                <p class="small mb-0" style="line-height: 1.75;">
-                                    {{ $sharedReflection['summary'] ?? '' }}
-                                </p>
-                            </section>
-                        @endif
-
-                        @if ($sharedReflection['emotional_insight'] ?? '')
-                            <section class="border-top pt-3 mb-3">
-                                <h6 class="fw-bold small text-td-primary mb-1">Insight Emosional</h6>
-                                <p class="small mb-0" style="line-height: 1.75;">
-                                    {{ $sharedReflection['emotional_insight'] ?? '' }}
-                                </p>
-                            </section>
-                        @endif
-
-                        @if (!empty($sharedReflection['key_concerns'] ?? []))
-                            <section class="border-top pt-3 mb-3">
-                                <h6 class="fw-bold small text-td-primary mb-1">Hal yang Menjadi Perhatian</h6>
-                                <ul class="small ps-3 mb-0" style="line-height: 1.75;">
-                                    @foreach ($sharedReflection['key_concerns'] ?? [] as $concern)
-                                        <li class="mb-1">{{ $concern }}</li>
-                                    @endforeach
-                                </ul>
-                            </section>
-                        @endif
-
-                        @if (!empty($sharedReflection['reflection_questions'] ?? []))
-                            <section class="border-top pt-3 mb-3">
-                                <h6 class="fw-bold small text-td-primary mb-1">Pertanyaan Refleksi</h6>
-                                <ol class="small ps-3 mb-0" style="line-height: 1.75;">
-                                    @foreach ($sharedReflection['reflection_questions'] ?? [] as $question)
-                                        <li class="mb-1">{{ $question }}</li>
-                                    @endforeach
-                                </ol>
-                            </section>
-                        @endif
-
-                        @if (!empty($sharedReflection['suggested_steps'] ?? []))
-                            <section class="border-top pt-3">
-                                <h6 class="fw-bold small text-td-primary mb-1">Langkah yang Bisa Dicoba</h6>
-                                <ul class="small ps-3 mb-0" style="line-height: 1.75;">
-                                    @foreach ($sharedReflection['suggested_steps'] ?? [] as $step)
-                                        <li class="mb-1">{{ $step }}</li>
-                                    @endforeach
-                                </ul>
-                            </section>
-                        @endif
-                    </div>
-                @else
-                    <div class="td-shared-material-box">
-                        <p class="text-td-muted small mb-0">
-                            @if ($consultation->share_ai_reflection)
-                                Snapshot AI Reflection tidak tersedia untuk permintaan ini.
-                            @else
-                                Pencerita tidak memberikan izin untuk membagikan AI Reflection.
+                            @if ($sharedReflection['emotional_insight'] ?? '')
+                                <section class="border-top pt-3 mb-3">
+                                    <h6 class="fw-bold small text-td-primary mb-1">Insight Emosional</h6>
+                                    <p class="small mb-0" style="line-height: 1.75;">
+                                        {{ $sharedReflection['emotional_insight'] ?? '' }}
+                                    </p>
+                                </section>
                             @endif
-                        </p>
-                    </div>
-                @endif
+
+                            @if (!empty($sharedReflection['key_concerns'] ?? []))
+                                <section class="border-top pt-3 mb-3">
+                                    <h6 class="fw-bold small text-td-primary mb-1">Hal yang Menjadi Perhatian</h6>
+                                    <ul class="small ps-3 mb-0" style="line-height: 1.75;">
+                                        @foreach ($sharedReflection['key_concerns'] ?? [] as $concern)
+                                            <li class="mb-1">{{ $concern }}</li>
+                                        @endforeach
+                                    </ul>
+                                </section>
+                            @endif
+
+                            @if (!empty($sharedReflection['reflection_questions'] ?? []))
+                                <section class="border-top pt-3 mb-3">
+                                    <h6 class="fw-bold small text-td-primary mb-1">Pertanyaan Refleksi</h6>
+                                    <ol class="small ps-3 mb-0" style="line-height: 1.75;">
+                                        @foreach ($sharedReflection['reflection_questions'] ?? [] as $question)
+                                            <li class="mb-1">{{ $question }}</li>
+                                        @endforeach
+                                    </ol>
+                                </section>
+                            @endif
+
+                            @if (!empty($sharedReflection['suggested_steps'] ?? []))
+                                <section class="border-top pt-3">
+                                    <h6 class="fw-bold small text-td-primary mb-1">Langkah yang Bisa Dicoba</h6>
+                                    <ul class="small ps-3 mb-0" style="line-height: 1.75;">
+                                        @foreach ($sharedReflection['suggested_steps'] ?? [] as $step)
+                                            <li class="mb-1">{{ $step }}</li>
+                                        @endforeach
+                                    </ul>
+                                </section>
+                            @endif
+                        </div>
+                    @else
+                        <div class="td-shared-material-box td-stagger-item">
+                            <p class="text-td-muted small mb-0">
+                                @if ($consultation->share_ai_reflection)
+                                    Snapshot AI Reflection tidak tersedia untuk permintaan ini.
+                                @else
+                                    Pencerita tidak memberikan izin untuk membagikan AI Reflection.
+                                @endif
+                            </p>
+                        </div>
+                    @endif
+                </div>
             </section>
 
             {{-- Card 3: Ringkasan Persiapan Konsultasi dari Nala AI --}}
-            <section class="td-card consultation-compact-card td-brief-card">
+            <section class="td-card consultation-compact-card td-brief-card td-fade-up">
                 <div class="d-flex align-items-center gap-3 mb-3">
                     <div class="feature-icon flex-shrink-0" style="width: 42px; height: 42px;">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -270,7 +272,7 @@
                     </div>
                     <div>
                         <span class="td-section-eyebrow">Nala AI BRIEF</span>
-                        <h5 class="fw-bold mb-0">Ringkasan Persiapan Konsultasi</h5>
+                        <h5 class="fw-bold mb-0 td-reveal-words">Ringkasan Persiapan Konsultasi</h5>
                     </div>
                 </div>
 
@@ -287,7 +289,8 @@
                 @elseif (in_array($consultation->brief_status, ['pending', 'processing']))
                     <div class="bg-white border rounded-3 p-3">
                         <p class="text-td-muted small mb-0">
-                            Ringkasan persiapan konsultasi sedang dibuat oleh Nala AI. Silakan muat ulang beberapa saat lagi.
+                            Ringkasan persiapan konsultasi sedang dibuat oleh Nala AI. Silakan muat ulang beberapa saat
+                            lagi.
                         </p>
                     </div>
                 @elseif ($consultation->brief_status === 'failed')
@@ -325,7 +328,7 @@
         <div class="col-lg-4 d-flex flex-column gap-4">
 
             {{-- Card Profil Pencerita --}}
-            <aside class="td-card consultation-compact-card">
+            <aside class="td-card consultation-compact-card td-fade-up">
                 <div class="d-flex align-items-center gap-3">
                     <div class="td-counselor-initials" style="width: 54px; height: 54px; font-size: 1.2rem;"
                         aria-hidden="true">
@@ -346,9 +349,9 @@
 
             {{-- Card Keputusan / Jadwal --}}
             @if ($consultation->status === 'pending_confirmation')
-                <aside class="td-card consultation-compact-card">
+                <aside class="td-card consultation-compact-card td-fade-up">
                     <span class="td-section-eyebrow mb-1">TINDAKAN KONSELOR</span>
-                    <h5 class="fw-bold mb-2">Keputusan Konsultasi</h5>
+                    <h5 class="fw-bold mb-2 td-reveal-words">Keputusan Konsultasi</h5>
 
                     <p class="text-td-muted small mb-4" style="line-height: 1.75;">
                         Tinjau permintaan dan materi yang dibagikan sebelum menerima atau menolaknya.
@@ -379,9 +382,9 @@
                     </form>
                 </aside>
             @elseif ($consultation->status === 'accepted')
-                <aside class="td-card consultation-compact-card">
+                <aside class="td-card consultation-compact-card td-fade-up">
                     <span class="td-section-eyebrow mb-1">PENJADWALAN</span>
-                    <h5 class="fw-bold mb-2">Jadwal &amp; Ruang Konsultasi</h5>
+                    <h5 class="fw-bold mb-2 td-reveal-words">Jadwal &amp; Ruang Konsultasi</h5>
 
                     <p class="text-td-muted small mb-3" style="line-height: 1.75;">
                         Tetapkan waktu final serta tautan meeting (Google Meet/Zoom) atau lokasi pertemuan agar
@@ -521,7 +524,7 @@
                     @endif
                 </aside>
             @else
-                <aside class="td-card consultation-compact-card">
+                <aside class="td-card consultation-compact-card td-fade-up">
                     <span class="td-section-eyebrow mb-1">STATUS AKHIR</span>
                     <h6 class="fw-bold mb-2">Keputusan Sudah Diproses</h6>
                     <p class="text-td-muted small mb-0">
@@ -604,28 +607,26 @@
         </script>
 
         @if ($consultation->brief_status === 'processing')
-            @push('scripts')
-                <script>
-                    (() => {
-                        const statusUrl = @json(route('counselor.consultations.brief.status', $consultation->id));
-                        const poller = setInterval(async () => {
-                            try {
-                                const res = await fetch(statusUrl, {
-                                    headers: {
-                                        'Accept': 'application/json'
-                                    }
-                                });
-                                if (!res.ok) return;
-                                const data = await res.json();
-                                if (data.brief_status && data.brief_status !== 'processing') {
-                                    clearInterval(poller);
-                                    window.location.reload();
+            <script>
+                (() => {
+                    const statusUrl = @json(route('counselor.consultations.brief.status', $consultation->id));
+                    const poller = setInterval(async () => {
+                        try {
+                            const res = await fetch(statusUrl, {
+                                headers: {
+                                    'Accept': 'application/json'
                                 }
-                            } catch (e) {}
-                        }, 4000);
-                    })();
-                </script>
-            @endpush
+                            });
+                            if (!res.ok) return;
+                            const data = await res.json();
+                            if (data.brief_status && data.brief_status !== 'processing') {
+                                clearInterval(poller);
+                                window.location.reload();
+                            }
+                        } catch (e) {}
+                    }, 4000);
+                })();
+            </script>
         @endif
     @endpush
 

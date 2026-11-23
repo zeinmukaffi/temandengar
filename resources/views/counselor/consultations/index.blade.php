@@ -32,44 +32,44 @@
     {{-- Header --}}
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
         <div>
-            <span class="td-section-eyebrow mb-1">RUANG KONSELOR</span>
-            <h3 class="fw-bold mb-1">
+            <span class="td-section-eyebrow mb-1 d-inline-block td-fade-up">RUANG KONSELOR</span>
+            <h3 class="fw-bold mb-1 td-reveal-words">
                 Selamat datang, {{ $counselor->name }}
             </h3>
-            <p class="text-td-muted mb-0">
+            <p class="text-td-muted mb-0 td-fade-up">
                 Kelola permintaan konsultasi dari mahasiswa yang ingin bercerita.
             </p>
         </div>
 
-        <a href="{{ route('dashboard') }}" class="btn btn-outline-td btn-sm">
+        <a href="{{ route('dashboard') }}" class="btn btn-outline-td btn-sm td-fade-up">
             &larr; Kembali ke Dashboard
         </a>
     </div>
 
     {{-- Kartu Statistik --}}
-    <div class="row g-3 mb-4">
-        <div class="col-6 col-lg-3">
+    <div class="row g-3 mb-4 td-stagger-group">
+        <div class="col-6 col-lg-3 td-stagger-item">
             <div class="td-card td-stat-card td-stat-card--primary h-100">
                 <span class="td-section-eyebrow d-block mb-2">Total Permintaan</span>
                 <h2 class="fw-bold text-td-primary mb-0">{{ $totalRequests }}</h2>
             </div>
         </div>
 
-        <div class="col-6 col-lg-3">
+        <div class="col-6 col-lg-3 td-stagger-item">
             <div class="td-card td-stat-card td-stat-card--warning h-100">
                 <span class="td-section-eyebrow d-block mb-2">Menunggu</span>
                 <h2 class="fw-bold mb-0" style="color: var(--td-status-warning-text);">{{ $pendingRequests }}</h2>
             </div>
         </div>
 
-        <div class="col-6 col-lg-3">
+        <div class="col-6 col-lg-3 td-stagger-item">
             <div class="td-card td-stat-card td-stat-card--success h-100">
                 <span class="td-section-eyebrow d-block mb-2">Diterima</span>
                 <h2 class="fw-bold mb-0" style="color: var(--td-status-success-text);">{{ $acceptedRequests }}</h2>
             </div>
         </div>
 
-        <div class="col-6 col-lg-3">
+        <div class="col-6 col-lg-3 td-stagger-item">
             <div class="td-card td-stat-card td-stat-card--info h-100">
                 <span class="td-section-eyebrow d-block mb-2">Selesai</span>
                 <h2 class="fw-bold text-td-primary mb-0">{{ $completedRequests }}</h2>
@@ -88,7 +88,7 @@
         ];
     @endphp
 
-    <div class="td-card p-3 mb-4">
+    <div class="td-card p-3 mb-4 td-fade-up">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
             {{-- Pill Filter Status --}}
             <div class="d-flex flex-wrap gap-2">
@@ -124,12 +124,12 @@
 
     {{-- Daftar Permintaan --}}
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h5 class="fw-bold mb-0">Daftar Permintaan Masuk</h5>
-        <span class="text-td-muted small">{{ $consultations->total() }} data</span>
+        <h5 class="fw-bold mb-0 td-reveal-words">Daftar Permintaan Masuk</h5>
+        <span class="text-td-muted small td-fade-up">{{ $consultations->total() }} data</span>
     </div>
 
     @if ($consultations->isEmpty())
-        <div class="td-card td-journal-empty text-center py-5 px-4">
+        <div class="td-card td-journal-empty text-center py-5 px-4 td-fade-up">
             <div class="td-empty-illustration mx-auto mb-3">
                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--td-primary)"
                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -144,7 +144,7 @@
             </p>
         </div>
     @else
-        <div class="row g-3">
+        <div class="row g-3 td-stagger-group">
             @foreach ($consultations as $item)
                 @php
                     $status = $statusLabels[$item->status] ?? [
@@ -153,7 +153,7 @@
                     ];
                 @endphp
 
-                <div class="col-md-6">
+                <div class="col-md-6 td-stagger-item">
                     <article class="td-card td-consultation-card h-100">
 
                         {{-- Status & Tanggal Masuk --}}

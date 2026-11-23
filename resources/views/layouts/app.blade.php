@@ -19,6 +19,33 @@
     {{-- Unified TemanDengar CSS --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
+    <style>
+        .td-reveal-words {
+            visibility: hidden;
+        }
+
+        .td-word-mask {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: bottom;
+            padding-bottom: 0.14em;
+            margin-bottom: -0.14em;
+        }
+
+        .td-word {
+            display: inline-block;
+            will-change: transform, opacity;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .td-reveal-words {
+                visibility: visible !important;
+            }
+        }
+    </style>
+
+    @stack('styles')
+
     @stack('styles')
 </head>
 
@@ -439,6 +466,120 @@
             });
         })();
     </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+            gsap.registerPlugin(ScrollTrigger);
+
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                document.querySelectorAll(".td-reveal-words").forEach((el) => {
+                    el.style.visibility = "visible";
+                });
+                return;
+            }
+
+            function splitTextIntoWords(element) {
+                const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, null);
+                const textNodes = [];
+                let currentNode;
+
+                while ((currentNode = walker.nextNode())) {
+                    if (currentNode.nodeValue.trim().length > 0) {
+                        textNodes.push(currentNode);
+                    }
+                }
+
+                textNodes.forEach((node) => {
+                    const fragment = document.createDocumentFragment();
+                    const tokens = node.nodeValue.split(/(\s+)/);
+
+                    tokens.forEach((token) => {
+                        if (/^\s+$/.test(token)) {
+                            fragment.appendChild(document.createTextNode(token));
+                        } else if (token.length > 0) {
+                            const mask = document.createElement("span");
+                            mask.className = "td-word-mask";
+
+                            const word = document.createElement("span");
+                            word.className = "td-word";
+                            word.textContent = token;
+
+                            mask.appendChild(word);
+                            fragment.appendChild(mask);
+                        }
+                    });
+
+                    node.parentNode.replaceChild(fragment, node);
+                });
+            }
+
+            // 1. Judul halaman / section muncul per kata
+            document.querySelectorAll(".td-reveal-words").forEach((heading) => {
+                splitTextIntoWords(heading);
+                const words = heading.querySelectorAll(".td-word");
+                gsap.set(heading, { visibility: "visible" });
+
+                gsap.fromTo(
+                    words,
+                    { yPercent: 110, opacity: 0 },
+                    {
+                        yPercent: 0,
+                        opacity: 1,
+                        duration: 0.55,
+                        stagger: 0.045,
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: heading,
+                            start: "top 90%",
+                            once: true
+                        }
+                    }
+                );
+            });
+
+            // 2. Elemen tunggal (kartu form, banner, ringkasan) muncul halus
+            document.querySelectorAll(".td-fade-up").forEach((el) => {
+                gsap.from(el, {
+                    y: 16,
+                    opacity: 0,
+                    duration: 0.5,
+                    ease: "power2.out",
+                    clearProps: "transform",
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 90%",
+                        once: true
+                    }
+                });
+            });
+
+            // 3. Daftar kartu / item berurutan (stagger lebih cepat untuk kenyamanan UX harian)
+            document.querySelectorAll(".td-stagger-group").forEach((group) => {
+                const items = group.querySelectorAll(".td-stagger-item");
+                if (!items.length) return;
+
+                gsap.from(items, {
+                    y: 18,
+                    opacity: 0,
+                    duration: 0.5,
+                    stagger: 0.08,
+                    ease: "power2.out",
+                    clearProps: "transform",
+                    scrollTrigger: {
+                        trigger: group,
+                        start: "top 88%",
+                        once: true
+                    }
+                });
+            });
+        });
+    </script>
+
+    @stack('scripts')
 
     @stack('scripts')
 </body>

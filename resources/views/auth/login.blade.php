@@ -8,29 +8,30 @@
             <div class="row justify-content-center">
                 <div class="col-lg-10 col-xl-9">
 
-                    <div class="td-auth-shell">
+                    <div class="td-auth-shell td-fade-up">
                         <div class="row g-0">
 
                             {{-- Sisi Kiri: Brand & Empathy Panel (Desktop) --}}
                             <div class="col-lg-5 d-none d-lg-flex">
                                 <div class="td-auth-aside w-100">
                                     <div>
-                                        <span class="badge rounded-pill px-3 py-2 mb-4"
+                                        <span class="badge rounded-pill px-3 py-2 mb-4 td-fade-up"
                                             style="background: rgba(255,255,255,0.14); color: #fff; font-weight: 500;">
                                             Ruang Cerita Mahasiswa
                                         </span>
 
-                                        <h3 class="fw-bold mb-3" style="line-height: 1.35;">
+                                        <h3 class="fw-bold mb-3 td-reveal-words" style="line-height: 1.35;">
                                             Senang melihatmu kembali di TemanDengar.
                                         </h3>
 
-                                        <p class="small mb-0" style="color: rgba(255,255,255,0.82); line-height: 1.8;">
+                                        <p class="small mb-0 td-fade-up"
+                                            style="color: rgba(255,255,255,0.82); line-height: 1.8;">
                                             Ambil jeda sejenak dari padatnya aktivitas kuliah. Jurnal pribadimu
                                             dan konselor sebaya selalu siap menemani kapan pun kamu butuh.
                                         </p>
                                     </div>
 
-                                    <div class="td-auth-quote-box mt-4">
+                                    <div class="td-auth-quote-box mt-4 td-fade-up">
                                         <div class="d-flex align-items-center gap-2 mb-2">
                                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                                 stroke="#73B7AA" stroke-width="2" stroke-linecap="round"
@@ -54,25 +55,26 @@
                                 <div class="td-auth-form-area">
 
                                     <div class="mb-4">
-                                        <div class="d-flex align-items-center gap-2 mb-3 d-lg-none">
+                                        <div class="d-flex align-items-center gap-2 mb-3 d-lg-none td-fade-up">
                                             <span class="brand-mark"
                                                 style="width: 32px; height: 32px; font-size: 14px;">T</span>
                                             <span class="fw-bold text-td-primary">TemanDengar</span>
                                         </div>
 
-                                        <h3 class="fw-bold text-td-primary mb-1">
+                                        <h3 class="fw-bold text-td-primary mb-1 td-reveal-words">
                                             Masuk ke Akunmu
                                         </h3>
-                                        <p class="text-td-muted small mb-0">
+                                        <p class="text-td-muted small mb-0 td-fade-up">
                                             Lanjutkan jurnal harian dan sesi refleksimu hari ini.
                                         </p>
                                     </div>
 
-                                    <form action="{{ route('login.store') }}" method="POST" id="tdLoginForm">
+                                    <form action="{{ route('login.store') }}" method="POST" id="tdLoginForm"
+                                        class="td-stagger-group">
                                         @csrf
 
                                         {{-- Email --}}
-                                        <div class="mb-3">
+                                        <div class="mb-3 td-stagger-item">
                                             <label for="email" class="form-label small fw-semibold">
                                                 Alamat Email
                                             </label>
@@ -88,7 +90,7 @@
                                         </div>
 
                                         {{-- Password dengan Toggle Visibility --}}
-                                        <div class="mb-3">
+                                        <div class="mb-3 td-stagger-item">
                                             <label for="password" class="form-label small fw-semibold">
                                                 Password
                                             </label>
@@ -116,7 +118,7 @@
                                         </div>
 
                                         {{-- Remember me --}}
-                                        <div class="mb-4 d-flex align-items-center justify-content-between">
+                                        <div class="mb-4 d-flex align-items-center justify-content-between td-stagger-item">
                                             <div class="form-check mb-0">
                                                 <input type="checkbox" name="remember" id="remember"
                                                     class="form-check-input" value="1"
@@ -127,12 +129,15 @@
                                             </div>
                                         </div>
 
-                                        <button type="submit" class="btn btn-td w-100 py-2 fw-semibold" id="tdLoginSubmit">
-                                            Masuk ke TemanDengar
-                                        </button>
+                                        <div class="td-stagger-item">
+                                            <button type="submit" class="btn btn-td w-100 py-2 fw-semibold"
+                                                id="tdLoginSubmit">
+                                                Masuk ke TemanDengar
+                                            </button>
+                                        </div>
                                     </form>
 
-                                    <div class="text-center mt-4 pt-3 border-top">
+                                    <div class="text-center mt-4 pt-3 border-top td-fade-up">
                                         <span class="small text-td-muted">
                                             Belum memiliki akun?
                                         </span>

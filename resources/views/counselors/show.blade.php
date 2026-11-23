@@ -4,7 +4,7 @@
 
 @section('content')
 
-    <div class="mb-4">
+    <div class="mb-4 td-fade-up">
         <a href="{{ route('counselors.index') }}" class="td-back-link text-decoration-none">
             <span aria-hidden="true">&larr;</span>
             Kembali ke Direktori Konselor
@@ -15,7 +15,7 @@
 
         {{-- Kolom Kiri: Detail Profil Konselor --}}
         <div class="col-lg-8">
-            <article class="td-card td-counselor-profile-card">
+            <article class="td-card td-counselor-profile-card td-fade-up">
 
                 {{-- Identitas Konselor --}}
                 <div class="d-flex flex-wrap align-items-center gap-4 mb-4">
@@ -33,7 +33,7 @@
                             <span class="td-pill-dot"></span>
                             Tersedia untuk konsultasi
                         </span>
-                        <h3 class="fw-bold mb-1">{{ $counselor->name }}</h3>
+                        <h3 class="fw-bold mb-1 td-reveal-words">{{ $counselor->name }}</h3>
                         <p class="text-td-muted mb-0 text-capitalize">Konselor Sebaya • {{ $counselor->role }}</p>
                     </div>
                 </div>
@@ -54,9 +54,9 @@
                     <span class="td-section-eyebrow mb-2">TOPIK DISKUSI</span>
                     <h5 class="fw-bold mb-3">Bidang Pendampingan</h5>
                     @if (!empty($counselor->specialties))
-                        <div class="d-flex flex-wrap gap-2">
+                        <div class="d-flex flex-wrap gap-2 td-stagger-group">
                             @foreach ($counselor->specialties as $specialty)
-                                <span class="td-specialty-tag">{{ $specialty }}</span>
+                                <span class="td-specialty-tag td-stagger-item">{{ $specialty }}</span>
                             @endforeach
                         </div>
                     @else
@@ -68,7 +68,7 @@
                 <section>
                     <span class="td-section-eyebrow mb-2">JADWAL &amp; KETERSEDIAAN</span>
                     <h5 class="fw-bold mb-3">Informasi Ketersediaan</h5>
-                    <div class="td-availability-box">
+                    <div class="td-availability-box td-fade-up">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--td-primary)"
                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 mt-1"
                             aria-hidden="true">
@@ -86,7 +86,7 @@
 
         {{-- Kolom Kanan: Kartu Ajukan Konsultasi --}}
         <div class="col-lg-4 td-writing-sidebar">
-            <aside class="td-card p-4">
+            <aside class="td-card p-4 td-fade-up">
 
                 <div class="feature-icon mb-3">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -98,7 +98,7 @@
                 </div>
 
                 <span class="td-section-eyebrow">MULAI SESI</span>
-                <h5 class="fw-bold mt-1 mb-2">Merasa cocok untuk bercerita?</h5>
+                <h5 class="fw-bold mt-1 mb-2 td-reveal-words">Merasa cocok untuk bercerita?</h5>
 
                 <p class="text-td-muted small mb-3" style="line-height: 1.75;">
                     Kamu dapat memilih {{ $counselor->name }} sebagai pendamping. Sebelum pengajuan dikirim,

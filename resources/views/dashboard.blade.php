@@ -8,19 +8,19 @@
 
         {{-- Page Heading --}}
         <div class="td-dashboard-heading mb-4">
-            <span class="td-dashboard-eyebrow">RUANG TEMANDENGAR</span>
+            <span class="td-dashboard-eyebrow d-inline-block td-fade-up">RUANG TEMANDENGAR</span>
 
-            <h3 class="fw-bold mb-2 mt-2">
+            <h3 class="fw-bold mb-2 mt-2 td-reveal-words">
                 Halo, {{ $user->name }}.
             </h3>
 
-            <p class="text-td-muted mb-0">
+            <p class="text-td-muted mb-0 td-fade-up">
                 Senang melihatmu kembali. Apa yang ingin kamu ceritakan hari ini?
             </p>
         </div>
 
         {{-- Welcome Hero --}}
-        <section class="td-dashboard-hero td-card mb-4">
+        <section class="td-dashboard-hero td-card mb-4 td-fade-up">
             <div class="row align-items-center g-4">
 
                 <div class="col-lg-8">
@@ -29,7 +29,7 @@
                         Ruang cerita dan dukungan
                     </span>
 
-                    <h2 class="td-hero-title fw-bold mb-3">
+                    <h2 class="td-hero-title fw-bold mb-3 td-reveal-words">
                         Mulai dari cerita kecilmu hari ini.
                     </h2>
 
@@ -56,24 +56,33 @@
                             <circle cx="205" cy="35" r="13" fill="#D8EDE8" />
                             <circle cx="48" cy="145" r="9" fill="#D8EDE8" />
 
-                            <path
-                                d="M45 43 Q45 30 59 30 H150 Q164 30 164 44 V96 Q164 110 150 110 H94 L70 129 V110 H59 Q45 110 45 96 Z"
-                                fill="#FFFFFF" stroke="#B9DCD4" stroke-width="2" />
+                            {{-- Gelembung Kiri (Belakang) --}}
+                            <g class="td-svg-bubble-back">
+                                <path
+                                    d="M45 43 Q45 30 59 30 H150 Q164 30 164 44 V96 Q164 110 150 110 H94 L70 129 V110 H59 Q45 110 45 96 Z"
+                                    fill="#FFFFFF" stroke="#B9DCD4" stroke-width="2" />
 
-                            <circle cx="79" cy="69" r="5" fill="#73B7AA" />
-                            <circle cx="103" cy="69" r="5" fill="#73B7AA" />
-                            <circle cx="127" cy="69" r="5" fill="#73B7AA" />
+                                <circle cx="79" cy="69" r="5" fill="#73B7AA" />
+                                <circle cx="103" cy="69" r="5" fill="#73B7AA" />
+                                <circle cx="127" cy="69" r="5" fill="#73B7AA" />
+                            </g>
 
-                            <path
-                                d="M106 83 Q106 70 120 70 H205 Q219 70 219 84 V130 Q219 144 205 144 H189 V162 L166 144 H120 Q106 144 106 130 Z"
-                                fill="url(#tdHeroGradient)" />
+                            {{-- Gelembung Kanan (Depan) --}}
+                            <g class="td-svg-bubble-front">
+                                <path
+                                    d="M106 83 Q106 70 120 70 H205 Q219 70 219 84 V130 Q219 144 205 144 H189 V162 L166 144 H120 Q106 144 106 130 Z"
+                                    fill="url(#tdHeroGradient)" />
 
-                            <path
-                                d="M150 106 C150 96 164 93 169 103 C174 93 188 96 188 106 C188 117 169 129 169 129 S150 117 150 106 Z"
-                                fill="#FFFFFF" />
+                                <path
+                                    d="M150 106 C150 96 164 93 169 103 C174 93 188 96 188 106 C188 117 169 129 169 129 S150 117 150 106 Z"
+                                    fill="#FFFFFF" />
+                            </g>
 
-                            <path d="M207 21 L211 32 L222 36 L211 40 L207 51 L203 40 L192 36 L203 32 Z" fill="#73B7AA" />
-                            <path d="M61 26 L64 33 L71 36 L64 39 L61 46 L58 39 L51 36 L58 33 Z" fill="#365B78" />
+                            {{-- Kilau Bintang Kecil --}}
+                            <path class="td-svg-sparkle"
+                                d="M207 21 L211 32 L222 36 L211 40 L207 51 L203 40 L192 36 L203 32 Z" fill="#73B7AA" />
+                            <path class="td-svg-sparkle" d="M61 26 L64 33 L71 36 L64 39 L61 46 L58 39 L51 36 L58 33 Z"
+                                fill="#365B78" />
                         </svg>
                     </div>
                 </div>
@@ -82,10 +91,10 @@
         </section>
 
         {{-- Main Feature Cards --}}
-        <div class="row g-4">
+        <div class="row g-4 td-stagger-group">
 
             {{-- Journaling Card --}}
-            <div class="col-md-6">
+            <div class="col-md-6 td-stagger-item">
                 <section class="td-card td-dashboard-feature-card h-100">
 
                     <div class="td-dashboard-feature-icon td-icon-sage mb-4">
@@ -127,7 +136,7 @@
             </div>
 
             {{-- Role-Specific Second Card --}}
-            <div class="col-md-6">
+            <div class="col-md-6 td-stagger-item">
                 @if ($user->role === 'konselor')
                     <section class="td-card td-dashboard-feature-card h-100">
 
@@ -207,7 +216,7 @@
         </div>
 
         {{-- Privacy Reminder --}}
-        <section class="td-privacy-card mt-4">
+        <section class="td-privacy-card mt-4 td-fade-up">
 
             <div class="td-privacy-icon">
                 <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -220,7 +229,7 @@
             <div class="td-privacy-content">
                 <span class="td-feature-eyebrow">PRIVASI DAN KENDALI</span>
 
-                <h6 class="fw-bold mt-2 mb-2">
+                <h6 class="fw-bold mt-2 mb-2 td-reveal-words">
                     Ceritamu tetap milikmu.
                 </h6>
 
@@ -237,3 +246,41 @@
     </div>
 
 @endsection
+
+@push('scripts')
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            if (typeof gsap === "undefined") return;
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+            // Gerakan mengambang halus pada ilustrasi gelembung percakapan di Dashboard
+            gsap.to(".td-svg-bubble-back", {
+                y: -4,
+                duration: 2.8,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+
+            gsap.to(".td-svg-bubble-front", {
+                y: 4,
+                duration: 3.2,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut",
+                delay: 0.4
+            });
+
+            gsap.to(".td-svg-sparkle", {
+                opacity: 0.45,
+                scale: 0.88,
+                transformOrigin: "center center",
+                duration: 1.8,
+                repeat: -1,
+                yoyo: true,
+                stagger: 0.6,
+                ease: "sine.inOut"
+            });
+        });
+    </script>
+@endpush

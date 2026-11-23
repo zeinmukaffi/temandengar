@@ -5,15 +5,15 @@
 @section('content')
 
     <div class="mb-4">
-        <a href="{{ route('counselors.show', $counselor->id) }}" class="td-back-link text-decoration-none">
+        <a href="{{ route('counselors.show', $counselor->id) }}" class="td-back-link text-decoration-none td-fade-up">
             <span aria-hidden="true">&larr;</span>
             Kembali ke Profil Konselor
         </a>
 
         <div class="mt-3">
-            <span class="td-section-eyebrow">PENGAJUAN SESI</span>
-            <h3 class="fw-bold mt-1 mb-1">Ajukan Konsultasi</h3>
-            <p class="text-td-muted mb-0">
+            <span class="td-section-eyebrow d-inline-block td-fade-up">PENGAJUAN SESI</span>
+            <h3 class="fw-bold mt-1 mb-1 td-reveal-words">Ajukan Konsultasi</h3>
+            <p class="text-td-muted mb-0 td-fade-up">
                 Ceritakan kebutuhanmu dan tentukan informasi yang ingin kamu bagikan.
             </p>
         </div>
@@ -23,7 +23,7 @@
 
         {{-- Kolom Kiri: Form Pengajuan --}}
         <div class="col-lg-8">
-            <div class="td-card td-writing-card">
+            <div class="td-card td-writing-card td-fade-up">
 
                 {{-- Banner Konselor Terpilih --}}
                 <div class="td-counselor-mini-banner mb-4">
@@ -119,7 +119,7 @@
                     {{-- Persetujuan Berbagi Materi --}}
                     <div class="mb-3">
                         <span class="td-section-eyebrow mb-1">KENDALI PRIVASI</span>
-                        <h5 class="fw-bold mb-1">Informasi yang Ingin Dibagikan</h5>
+                        <h5 class="fw-bold mb-1 td-reveal-words">Informasi yang Ingin Dibagikan</h5>
                         <p class="text-td-muted small mb-0">
                             Pilih jurnal sebagai sumber materi konsultasi. Persetujuan berbagi jurnal
                             dan refleksi AI dapat ditentukan secara terpisah.
@@ -259,7 +259,7 @@
 
         {{-- Kolom Kanan: Panduan Singkat --}}
         <div class="col-lg-4 td-writing-sidebar">
-            <aside class="td-card td-writing-tip-card">
+            <aside class="td-card td-writing-tip-card td-fade-up">
                 <div class="td-tip-icon mb-3">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -272,22 +272,24 @@
                 <span class="td-section-eyebrow">INFORMASI SESI</span>
                 <h6 class="fw-bold mt-1 mb-3">Sebelum Mengirim Permintaan</h6>
 
-                <div class="td-writing-tip-quote mb-3">
-                    <p class="small mb-0">
-                        Pilih topik yang paling sesuai dengan hal yang ingin kamu bahas.
-                    </p>
-                </div>
+                <div class="td-stagger-group">
+                    <div class="td-writing-tip-quote mb-3 td-stagger-item">
+                        <p class="small mb-0">
+                            Pilih topik yang paling sesuai dengan hal yang ingin kamu bahas.
+                        </p>
+                    </div>
 
-                <div class="td-writing-tip-quote mb-3">
-                    <p class="small mb-0">
-                        Waktu yang kamu pilih merupakan preferensi awal sebelum dikonfirmasi konselor.
-                    </p>
-                </div>
+                    <div class="td-writing-tip-quote mb-3 td-stagger-item">
+                        <p class="small mb-0">
+                            Waktu yang kamu pilih merupakan preferensi awal sebelum dikonfirmasi konselor.
+                        </p>
+                    </div>
 
-                <div class="td-writing-tip-quote">
-                    <p class="small mb-0">
-                        Kamu tidak wajib membagikan jurnal maupun refleksi AI untuk mengajukan sesi.
-                    </p>
+                    <div class="td-writing-tip-quote td-stagger-item">
+                        <p class="small mb-0">
+                            Kamu tidak wajib membagikan jurnal maupun refleksi AI untuk mengajukan sesi.
+                        </p>
+                    </div>
                 </div>
             </aside>
         </div>
@@ -325,10 +327,10 @@
                     const needsJournal = shareJournal.checked || shareAi.checked;
                     journalSelect.disabled = !needsJournal;
                     journalSelect.required = needsJournal;
-                    updateReflectionPreview();
+                    updateReflectionPreview(false);
                 }
 
-                function updateReflectionPreview() {
+                function updateReflectionPreview(animate = false) {
                     const option = journalSelect.selectedOptions[0];
                     const summaryElement = document.getElementById('reflectionSummary');
                     const dateElement = document.getElementById('reflectionDate');
@@ -347,16 +349,31 @@
                             'Jurnal ini belum memiliki refleksi AI yang selesai dibuat.' :
                             'Pilih jurnal untuk melihat ringkasan refleksi AI.';
                         dateElement.textContent = '';
-                        return;
+                    } else {
+                        summaryElement.textContent = summary;
+                        dateElement.textContent = date ? `Dibuat ${date}` : '';
                     }
 
-                    summaryElement.textContent = summary;
-                    dateElement.textContent = date ? `Dibuat ${date}` : '';
+                    if (animate && typeof gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)')
+                        .matches) {
+                        gsap.fromTo(
+                            reflectionInfo, {
+                                opacity: 0.45,
+                                y: 6
+                            }, {
+                                opacity: 1,
+                                y: 0,
+                                duration: 0.3,
+                                ease: 'power2.out',
+                                clearProps: 'transform'
+                            }
+                        );
+                    }
                 }
 
                 shareJournal.addEventListener('change', updateSharingForm);
                 shareAi.addEventListener('change', updateSharingForm);
-                journalSelect.addEventListener('change', updateReflectionPreview);
+                journalSelect.addEventListener('change', () => updateReflectionPreview(true));
 
                 updateSharingForm();
 

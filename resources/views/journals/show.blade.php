@@ -86,7 +86,7 @@
         }
     @endphp
 
-    <div class="mb-4">
+    <div class="mb-4 td-fade-up">
         <a href="{{ route('journals.index') }}" class="td-back-link text-decoration-none">
             <span aria-hidden="true">&larr;</span>
             Kembali ke Journaling
@@ -97,7 +97,7 @@
 
         {{-- Kolom Kiri: Detail Jurnal --}}
         <div class="col-lg-8">
-            <article class="td-card td-journal-article">
+            <article class="td-card td-journal-article td-fade-up">
 
                 {{-- Header Artikel --}}
                 <div class="d-flex justify-content-between align-items-start gap-3 mb-4 pb-3 border-bottom">
@@ -117,7 +117,7 @@
                             </span>
                         </div>
 
-                        <h3 class="fw-bold mb-1">
+                        <h3 class="fw-bold mb-1 td-reveal-words">
                             {{ $journal->title ?: 'Catatan Pribadi' }}
                         </h3>
 
@@ -162,7 +162,7 @@
 
                 {{-- Mood Callout --}}
                 @if ($journal->moodCheckin)
-                    <div class="td-mood-callout mb-4">
+                    <div class="td-mood-callout mb-4 td-fade-up">
                         <div class="mt-2" style="font-size: 28px; line-height: 1.2;" aria-hidden="true">
                             {{ $moodEmojis[$journal->moodCheckin->mood] ?? '•' }}
                         </div>
@@ -195,7 +195,8 @@
                 </div>
 
                 {{-- Ajakan Konsultasi Sebaya --}}
-                <div class="mt-4 p-4 rounded-4" style="background: var(--td-bg); border: 1px solid var(--td-border);">
+                <div class="mt-4 p-4 rounded-4 td-fade-up"
+                    style="background: var(--td-bg); border: 1px solid var(--td-border);">
                     <span class="td-section-eyebrow mb-1">DUKUNGAN SEBAYA</span>
                     <h6 class="fw-bold text-td-primary mb-2">
                         Ingin membahas cerita ini bersama seseorang?
@@ -222,7 +223,7 @@
 
         {{-- Kolom Kanan: Panel AI Reflection --}}
         <div class="col-lg-4">
-            <aside class="td-card">
+            <aside class="td-card td-fade-up">
 
                 <div class="d-flex align-items-center gap-3 mb-3">
                     <div class="feature-icon flex-shrink-0">
@@ -235,7 +236,7 @@
                     </div>
                     <div>
                         <span class="td-section-eyebrow">Nala AI INSIGHT</span>
-                        <h5 class="fw-bold mb-0">AI Reflection</h5>
+                        <h5 class="fw-bold mb-0 td-reveal-words">AI Reflection</h5>
                     </div>
                 </div>
 
@@ -245,7 +246,7 @@
                 </p>
 
                 @if ($reflection)
-                    <div class="td-reflection-box">
+                    <div class="td-reflection-box td-stagger-group">
                         <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
                             <span class="fw-semibold small text-td-primary">Hasil Refleksi</span>
 
@@ -261,7 +262,7 @@
                         @if ($reflection->status === 'completed')
 
                             @if ($reflection->summary)
-                                <section class="td-reflection-section">
+                                <section class="td-reflection-section td-stagger-item">
                                     <h6 class="fw-bold small text-td-primary mb-2">Ringkasan Cerita</h6>
                                     <p class="small mb-0" style="line-height: 1.75;">
                                         {{ $reflection->summary }}
@@ -270,7 +271,7 @@
                             @endif
 
                             @if ($reflection->emotional_insight)
-                                <section class="td-reflection-section">
+                                <section class="td-reflection-section td-stagger-item">
                                     <h6 class="fw-bold small text-td-primary mb-2">Insight Emosional</h6>
                                     <p class="small mb-0" style="line-height: 1.75;">
                                         {{ $reflection->emotional_insight }}
@@ -279,7 +280,7 @@
                             @endif
 
                             @if (!empty($reflection->key_concerns))
-                                <section class="td-reflection-section">
+                                <section class="td-reflection-section td-stagger-item">
                                     <h6 class="fw-bold small text-td-primary mb-2">Hal yang Menjadi Perhatian</h6>
                                     <ul class="small ps-3 mb-0" style="line-height: 1.75;">
                                         @foreach ($reflection->key_concerns as $concern)
@@ -290,7 +291,7 @@
                             @endif
 
                             @if (!empty($reflection->reflection_questions))
-                                <section class="td-reflection-section">
+                                <section class="td-reflection-section td-stagger-item">
                                     <h6 class="fw-bold small text-td-primary mb-2">Pertanyaan Refleksi</h6>
                                     <ol class="small ps-3 mb-0" style="line-height: 1.75;">
                                         @foreach ($reflection->reflection_questions as $question)
@@ -301,7 +302,7 @@
                             @endif
 
                             @if (!empty($reflection->suggested_steps))
-                                <section class="td-reflection-section">
+                                <section class="td-reflection-section td-stagger-item">
                                     <h6 class="fw-bold small text-td-primary mb-2">Langkah yang Bisa Dicoba</h6>
                                     <ul class="small ps-3 mb-0" style="line-height: 1.75;">
                                         @foreach ($reflection->suggested_steps as $step)
@@ -363,7 +364,7 @@
                             @method('PATCH')
                             <input type="hidden" name="feedback" value="helpful">
                             <button type="submit"
-                                class="btn btn-sm {{ $reflection->user_feedback === 'helpful' ? 'btn-td' : 'btn-outline-td' }}">
+                                class="btn btn-sm {{ $reflection && $reflection->user_feedback === 'helpful' ? 'btn-td' : 'btn-outline-td' }}">
                                 Membantu
                             </button>
                         </form>
@@ -374,7 +375,7 @@
                             @method('PATCH')
                             <input type="hidden" name="feedback" value="not_helpful">
                             <button type="submit"
-                                class="btn btn-sm {{ $reflection->user_feedback === 'not_helpful' ? 'btn-secondary' : 'btn-outline-secondary' }}">
+                                class="btn btn-sm {{ $reflection && $reflection->user_feedback === 'not_helpful' ? 'btn-secondary' : 'btn-outline-secondary' }}">
                                 Kurang Sesuai
                             </button>
                         </form>
@@ -390,7 +391,8 @@
             <div class="td-journal-loading__spinner" aria-hidden="true"></div>
             <h5 class="fw-bold mb-2">Membuat Ulang Refleksi AI</h5>
             <p class="text-td-muted small mb-0">
-                Nala AI sedang membaca kembali ceritamu. Proses ini memerlukan beberapa saat, mohon jangan tutup halaman ini.
+                Nala AI sedang membaca kembali ceritamu. Proses ini memerlukan beberapa saat, mohon jangan tutup halaman
+                ini.
             </p>
         </div>
     </div>
@@ -452,6 +454,5 @@
             </script>
         @endif
     @endpush
-
 
 @endsection

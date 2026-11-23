@@ -13,14 +13,14 @@
 
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
         <div>
-            <span class="td-section-eyebrow mb-1">PENGATURAN KONSELOR</span>
-            <h3 class="fw-bold mb-1">Profil &amp; Status Ketersediaan</h3>
-            <p class="text-td-muted mb-0">
+            <span class="td-section-eyebrow mb-1 d-inline-block td-fade-up">PENGATURAN KONSELOR</span>
+            <h3 class="fw-bold mb-1 td-reveal-words">Profil &amp; Status Ketersediaan</h3>
+            <p class="text-td-muted mb-0 td-fade-up">
                 Atur informasi publik yang dilihat Pencerita di direktori konselor sebaya.
             </p>
         </div>
 
-        <a href="{{ route('counselor.consultations.index') }}" class="btn btn-outline-td btn-sm">
+        <a href="{{ route('counselor.consultations.index') }}" class="btn btn-outline-td btn-sm td-fade-up">
             &larr; Kembali ke Permintaan Konsultasi
         </a>
     </div>
@@ -33,7 +33,7 @@
 
             {{-- Kolom Kiri: Form Utama Profil --}}
             <div class="col-lg-8">
-                <div class="td-card p-4">
+                <div class="td-card p-4 td-fade-up">
 
                     {{-- Foto Profil --}}
                     <div class="d-flex flex-wrap align-items-center gap-4 pb-4 mb-4 border-bottom">
@@ -114,9 +114,9 @@
                             Pilih topik diskusi yang paling nyaman kamu dampingi (maksimal 10 topik).
                         </p>
 
-                        <div class="row g-2 mb-3">
+                        <div class="row g-2 mb-3 td-stagger-group">
                             @foreach ($suggestedSpecialties as $item)
-                                <div class="col-sm-6 col-md-4">
+                                <div class="col-sm-6 col-md-4 td-stagger-item">
                                     <div class="form-check border rounded-3 px-3 py-2 bg-light">
                                         <input type="checkbox" name="specialties[]" value="{{ $item }}"
                                             id="spec_{{ \Illuminate\Support\Str::slug($item) }}"
@@ -167,9 +167,9 @@
 
             {{-- Kolom Kanan: Status Ketersediaan --}}
             <div class="col-lg-4">
-                <aside class="td-card p-4">
+                <aside class="td-card p-4 td-fade-up">
                     <span class="td-section-eyebrow mb-1">VISIBILITAS DIREKTORI</span>
-                    <h5 class="fw-bold mb-2">Status Ketersediaan</h5>
+                    <h5 class="fw-bold mb-2 td-reveal-words">Status Ketersediaan</h5>
 
                     <p class="text-td-muted small mb-3" style="line-height: 1.75;">
                         Aktifkan status tersedia agar profilmu muncul di direktori dan dapat menerima pengajuan

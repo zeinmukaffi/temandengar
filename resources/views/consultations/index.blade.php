@@ -15,7 +15,7 @@
         ];
     @endphp
 
-    <div class="d-flex flex-wrap gap-2 mb-4">
+    <div class="d-flex flex-wrap gap-2 mb-4 td-fade-up">
         @foreach ($statusTabs as $statusKey => $tab)
             <a href="{{ $statusKey === '' ? route('consultations.index') : route('consultations.index', ['status' => $statusKey]) }}"
                 class="btn btn-sm rounded-pill px-3 {{ $selectedStatus === $statusKey ? 'btn-td' : 'btn-outline-td' }}">
@@ -27,20 +27,20 @@
 
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
         <div>
-            <span class="td-section-eyebrow mb-1">RUANG KONSULTASI</span>
-            <h3 class="fw-bold mb-1">Konsultasi Saya</h3>
-            <p class="text-td-muted mb-0">
+            <span class="td-section-eyebrow mb-1 d-inline-block td-fade-up">RUANG KONSULTASI</span>
+            <h3 class="fw-bold mb-1 td-reveal-words">Konsultasi Saya</h3>
+            <p class="text-td-muted mb-0 td-fade-up">
                 Pantau status dan jadwal permintaan konsultasi yang sudah kamu ajukan.
             </p>
         </div>
 
-        <a href="{{ route('counselors.index') }}" class="btn btn-td">
+        <a href="{{ route('counselors.index') }}" class="btn btn-td td-fade-up">
             + Temukan Konselor
         </a>
     </div>
 
     @if ($consultations->isEmpty())
-        <div class="td-card td-journal-empty text-center py-5 px-4">
+        <div class="td-card td-journal-empty text-center py-5 px-4 td-fade-up">
             <div class="td-empty-illustration mx-auto mb-3">
                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--td-primary)"
                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -89,11 +89,11 @@
         @endphp
 
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="fw-bold mb-0">Riwayat Permintaan</h5>
-            <span class="text-td-muted small">{{ $consultations->total() }} konsultasi</span>
+            <h5 class="fw-bold mb-0 td-reveal-words">Riwayat Permintaan</h5>
+            <span class="text-td-muted small td-fade-up">{{ $consultations->total() }} konsultasi</span>
         </div>
 
-        <div class="row g-3">
+        <div class="row g-3 td-stagger-group">
             @foreach ($consultations as $item)
                 @php
                     $status = $statusLabels[$item->status] ?? [
@@ -102,7 +102,7 @@
                     ];
                 @endphp
 
-                <div class="col-md-6">
+                <div class="col-md-6 td-stagger-item">
                     <article class="td-card td-consultation-card h-100">
 
                         {{-- Header Status & Tanggal Pengajuan --}}

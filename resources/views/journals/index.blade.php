@@ -19,20 +19,20 @@
     {{-- Header --}}
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
-            <span class="td-section-eyebrow mb-1">RUANG CERITA</span>
-            <h3 class="fw-bold mb-1">Journaling</h3>
-            <p class="text-td-muted mb-0">
+            <span class="td-section-eyebrow mb-1 d-inline-block td-fade-up">RUANG CERITA</span>
+            <h3 class="fw-bold mb-1 td-reveal-words">Journaling</h3>
+            <p class="text-td-muted mb-0 td-fade-up">
                 Ruang pribadi untuk menuangkan apa yang kamu rasakan.
             </p>
         </div>
 
-        <a href="{{ route('journals.create') }}" class="btn btn-td">
+        <a href="{{ route('journals.create') }}" class="btn btn-td td-fade-up">
             + Tulis Jurnal
         </a>
     </div>
 
     {{-- Mood Check-in --}}
-    <section class="td-card td-mood-card mb-4">
+    <section class="td-card td-mood-card mb-4 td-fade-up">
 
         <div class="d-flex align-items-center gap-3 mb-4">
             <div class="td-mood-heading-icon" aria-hidden="true">
@@ -62,9 +62,9 @@
                 Pilih mood yang paling menggambarkan perasaanmu.
             </label>
 
-            <div class="td-mood-grid mb-3">
+            <div class="td-mood-grid mb-3 td-stagger-group">
                 @foreach (config('temandengar.moods') as $value => $label)
-                    <div class="td-mood-grid-item">
+                    <div class="td-mood-grid-item td-stagger-item">
                         <input type="radio" class="btn-check" name="mood" id="mood-{{ $value }}"
                             value="{{ $value }}" {{ old('mood') === $value ? 'checked' : '' }} required>
 
@@ -116,7 +116,7 @@
 
     {{-- Riwayat Mood Check-in --}}
     @if ($recentMoodCheckins->isNotEmpty())
-        <section class="td-card mb-4">
+        <section class="td-card mb-4 td-fade-up">
             <div class="d-flex align-items-center justify-content-between mb-3">
                 <div>
                     <span class="td-section-eyebrow">CATATAN PERASAAN</span>
@@ -128,9 +128,9 @@
                 </span>
             </div>
 
-            <div class="td-mood-history">
+            <div class="td-mood-history td-stagger-group">
                 @foreach ($recentMoodCheckins as $checkin)
-                    <div class="td-mood-history-item">
+                    <div class="td-mood-history-item td-stagger-item">
                         <span class="td-mood-history-emoji" aria-hidden="true">
                             {{ $moodEmojis[$checkin->mood] ?? '•' }}
                         </span>
@@ -151,27 +151,26 @@
 
     {{-- Riwayat Jurnal --}}
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h5 class="fw-bold mb-0">Riwayat Jurnal</h5>
+        <h5 class="fw-bold mb-0 td-reveal-words">Riwayat Jurnal</h5>
 
-        <span class="text-td-muted small">
+        <span class="text-td-muted small td-fade-up">
             {{ $journals->total() }} jurnal
         </span>
     </div>
 
-        {{-- Bar Pencarian & Filter Mood Jurnal --}}
-    <form action="{{ route('journals.index') }}" method="GET" class="td-card p-3 mb-4">
+    {{-- Bar Pencarian & Filter Mood Jurnal --}}
+    <form action="{{ route('journals.index') }}" method="GET" class="td-card p-3 mb-4 td-fade-up">
         <div class="row g-2 align-items-center">
             <div class="col-md-6">
                 <input type="text" name="q" class="form-control form-control-sm"
-                    placeholder="Cari judul atau isi cerita jurnal..."
-                    value="{{ $keyword }}">
+                    placeholder="Cari judul atau isi cerita jurnal..." value="{{ $keyword }}">
             </div>
 
             <div class="col-md-4">
                 <select name="mood" class="form-select form-select-sm">
                     <option value="">Semua Mood</option>
-                    @foreach ($moods as $moodKey =>$moodLabel)
-                        <option value="{{ $moodKey }}" {{ $selectedMood ===$moodKey ? 'selected' : '' }}>
+                    @foreach ($moods as $moodKey => $moodLabel)
+                        <option value="{{ $moodKey }}" {{ $selectedMood === $moodKey ? 'selected' : '' }}>
                             {{ $moodLabel }}
                         </option>
                     @endforeach
@@ -190,7 +189,7 @@
     </form>
 
     @if ($journals->isEmpty())
-        <div class="td-card td-journal-empty text-center py-5 px-4">
+        <div class="td-card td-journal-empty text-center py-5 px-4 td-fade-up">
             <div class="td-empty-illustration mx-auto mb-4">
                 <svg width="76" height="76" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"
                     aria-hidden="true">
@@ -220,7 +219,7 @@
             </a>
         </div>
     @else
-        <div class="row g-3">
+        <div class="row g-3 td-stagger-group">
             @foreach ($journals as $journal)
                 @php
                     $journalPreview = $journal->content;
@@ -290,7 +289,7 @@
                     }
                 @endphp
 
-                <div class="col-md-6">
+                <div class="col-md-6 td-stagger-item">
                     <article class="td-card td-journal-card h-100">
 
                         <div class="td-journal-card-header">

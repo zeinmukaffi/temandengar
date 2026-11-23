@@ -5,19 +5,19 @@
 @section('content')
 
     <div class="mb-4">
-        <a href="{{ route('journals.index') }}" class="td-back-link text-decoration-none">
+        <a href="{{ route('journals.index') }}" class="td-back-link text-decoration-none td-fade-up">
             <span aria-hidden="true">&larr;</span>
             Kembali ke Journaling
         </a>
 
         <div class="mt-3">
-            <span class="td-section-eyebrow">RUANG PRIBADI</span>
+            <span class="td-section-eyebrow d-inline-block td-fade-up">RUANG PRIBADI</span>
 
-            <h3 class="fw-bold mt-1 mb-1">
+            <h3 class="fw-bold mt-1 mb-1 td-reveal-words">
                 Tulis Ceritamu
             </h3>
 
-            <p class="text-td-muted mb-0">
+            <p class="text-td-muted mb-0 td-fade-up">
                 Pilih cara menulis yang paling nyaman untukmu. Tidak ada jawaban yang salah.
             </p>
         </div>
@@ -25,7 +25,7 @@
 
     <div class="row g-4">
         <div class="col-lg-8">
-            <div class="td-card td-writing-card">
+            <div class="td-card td-writing-card td-fade-up">
                 <form id="journalCreateForm" action="{{ route('journals.store') }}" method="POST">
                     @csrf
 
@@ -247,7 +247,7 @@
         </div>
 
         {{-- Sidebar Tips --}}
-        <div class="col-lg-4 td-writing-sidebar">
+        <div class="col-lg-4 td-writing-sidebar td-fade-up">
 
             <div class="td-card td-writing-tip-card mb-4" id="freeWritingTips">
                 <div class="td-tip-icon mb-3">
@@ -418,12 +418,34 @@
                     return true;
                 }
 
-                function toggleWritingMode() {
+                function animateSectionReveal(elements) {
+                    if (typeof gsap === 'undefined') return;
+                    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+                    gsap.fromTo(
+                        elements, {}
+                            opacity: 0,
+                            y: 12
+                        }, {
+                            opacity: 1,
+                            y: 0,
+                            duration: 0.35,
+                            ease: 'power2.out',
+                            clearProps: 'transform'
+                        }
+                    );
+                }
+
+                function toggleWritingMode(animate = false) {
                     const isGuided = entryType.value === 'guided';
 
                     guidedSection.hidden = !isGuided;
                     guidedTips.hidden = !isGuided;
                     freeTips.hidden = isGuided;
+
+                    if (animate) {
+                        animateSectionReveal(isGuided ? [guidedSection, guidedTips] : [freeTips]);
+                    }
 
                     if (contentModeLabel) {
                         contentModeLabel.textContent = isGuided ? 'Cerita tersusun' : 'Free Writing';
@@ -463,8 +485,8 @@
                     refreshGuidedStory(true);
                 });
 
-                entryType.addEventListener('change', toggleWritingMode);
-                toggleWritingMode();
+                entryType.addEventListener('change', () => toggleWritingMode(true));
+                toggleWritingMode(false);
                 updateContentCounter();
 
                 form.addEventListener('submit', (event) => {

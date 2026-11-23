@@ -7,20 +7,20 @@
     {{-- Page Header --}}
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
         <div>
-            <span class="td-section-eyebrow mb-1">TEMAN BERCERITA</span>
-            <h3 class="fw-bold mb-1">Temukan Konselor Sebaya</h3>
-            <p class="text-td-muted mb-0">
+            <span class="td-section-eyebrow mb-1 d-inline-block td-fade-up">TEMAN BERCERITA</span>
+            <h3 class="fw-bold mb-1 td-reveal-words">Temukan Konselor Sebaya</h3>
+            <p class="text-td-muted mb-0 td-fade-up">
                 Pilih pendengar yang paling sesuai dengan kebutuhan dan kenyamananmu.
             </p>
         </div>
 
-        <a href="{{ route('dashboard') }}" class="btn btn-outline-td btn-sm">
+        <a href="{{ route('dashboard') }}" class="btn btn-outline-td btn-sm td-fade-up">
             &larr; Kembali ke Dashboard
         </a>
     </div>
 
     {{-- Filter & Pencarian --}}
-    <section class="td-card mb-4">
+    <section class="td-card mb-4 td-fade-up">
         <form action="{{ route('counselors.index') }}" method="GET">
             <div class="row g-3 align-items-end">
                 <div class="col-md-5 col-lg-6">
@@ -56,12 +56,12 @@
 
     {{-- Result Counter --}}
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h5 class="fw-bold mb-0">Konselor Tersedia</h5>
-        <span class="text-td-muted small">{{ $counselors->total() }} konselor</span>
+        <h5 class="fw-bold mb-0 td-reveal-words">Konselor Tersedia</h5>
+        <span class="text-td-muted small td-fade-up">{{ $counselors->total() }} konselor</span>
     </div>
 
     @if ($counselors->isEmpty())
-        <div class="td-card td-journal-empty text-center py-5 px-4">
+        <div class="td-card td-journal-empty text-center py-5 px-4 td-fade-up">
             <div class="td-empty-illustration mx-auto mb-3">
                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--td-primary)"
                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -78,9 +78,9 @@
             </a>
         </div>
     @else
-        <div class="row g-3">
+        <div class="row g-3 td-stagger-group">
             @foreach ($counselors as $counselor)
-                <div class="col-md-6 col-xl-4">
+                <div class="col-md-6 col-xl-4 td-stagger-item">
                     <article class="td-card td-counselor-card h-100">
 
                         <div class="d-flex align-items-start gap-3 mb-3">

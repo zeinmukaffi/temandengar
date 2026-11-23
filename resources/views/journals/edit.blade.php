@@ -79,15 +79,15 @@
 @section('content')
 
     <div class="mb-4">
-        <a href="{{ route('journals.show', $journal->id) }}" class="td-back-link text-decoration-none">
+        <a href="{{ route('journals.show', $journal->id) }}" class="td-back-link text-decoration-none td-fade-up">
             <span aria-hidden="true">&larr;</span>
             Kembali ke Detail Jurnal
         </a>
 
         <div class="mt-3">
-            <span class="td-section-eyebrow">SUNTING CATATAN</span>
-            <h3 class="fw-bold mt-1 mb-1">Edit Jurnal</h3>
-            <p class="text-td-muted mb-0">
+            <span class="td-section-eyebrow d-inline-block td-fade-up">SUNTING CATATAN</span>
+            <h3 class="fw-bold mt-1 mb-1 td-reveal-words">Edit Jurnal</h3>
+            <p class="text-td-muted mb-0 td-fade-up">
                 Perbarui cerita yang ingin kamu simpan. Cerita Guided Journaling juga bisa diedit langsung.
             </p>
         </div>
@@ -95,7 +95,7 @@
 
     <div class="row g-4">
         <div class="col-lg-8">
-            <div class="td-card td-writing-card">
+            <div class="td-card td-writing-card td-fade-up">
                 <form id="journalEditForm" action="{{ route('journals.update', $journal->id) }}" method="POST">
                     @csrf
                     @method('PUT')
@@ -196,7 +196,7 @@
             </div>
         </div>
 
-        <div class="col-lg-4 td-writing-sidebar">
+        <div class="col-lg-4 td-writing-sidebar td-fade-up">
             <div class="td-card td-writing-tip-card">
                 <div class="td-tip-icon mb-3" id="writingTipIconBox">
                     <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -271,10 +271,25 @@
                     contentCounterWrapper.classList.toggle('is-at-limit', isAtLimit);
                 }
 
-                function updateWritingMode() {
+                function updateWritingMode(animate = false) {
                     const isGuided = entryType.value === 'guided';
 
-                    if (guidedNote) guidedNote.hidden = !isGuided;
+                    if (guidedNote) {
+                        guidedNote.hidden = !isGuided;
+                        if (isGuided && animate && typeof gsap !== 'undefined' && !window.matchMedia(
+                                '(prefers-reduced-motion: reduce)').matches) {
+                            gsap.fromTo(guidedNote, {
+                                opacity: 0,
+                                y: 8
+                            }, {
+                                opacity: 1,
+                                y: 0,
+                                duration: 0.3,
+                                ease: 'power2.out'
+                            });
+                        }
+                    }
+
                     if (modeBadge) modeBadge.textContent = isGuided ? 'Cerita tersusun' : 'Free Writing';
 
                     contentLabel.textContent = isGuided ? 'Cerita yang tersusun' : 'Isi Jurnal';
@@ -291,8 +306,8 @@
                 }
 
                 contentField.addEventListener('input', updateContentCounter);
-                entryType.addEventListener('change', updateWritingMode);
-                updateWritingMode();
+                entryType.addEventListener('change', () => updateWritingMode(true));
+                updateWritingMode(false);
                 updateContentCounter();
 
                 form.addEventListener('submit', (event) => {

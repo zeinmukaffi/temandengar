@@ -50,15 +50,15 @@
         @endphp
 
         <div class="mb-4">
-            <a href="{{ route('consultations.index') }}" class="td-back-link text-decoration-none">
+            <a href="{{ route('consultations.index') }}" class="td-back-link text-decoration-none td-fade-up">
                 <span aria-hidden="true">&larr;</span>
                 Kembali ke Konsultasi Saya
             </a>
 
             <div class="mt-3">
-                <span class="td-section-eyebrow">RINGKASAN SESI</span>
-                <h3 class="fw-bold mt-1 mb-1">Detail Konsultasi</h3>
-                <p class="text-td-muted small mb-0">
+                <span class="td-section-eyebrow d-inline-block td-fade-up">RINGKASAN SESI</span>
+                <h3 class="fw-bold mt-1 mb-1 td-reveal-words">Detail Konsultasi</h3>
+                <p class="text-td-muted small mb-0 td-fade-up">
                     Informasi lengkap pengajuan konsultasi dan materi yang dibagikan.
                 </p>
             </div>
@@ -70,10 +70,10 @@
             <div class="col-lg-8 d-flex flex-column gap-4">
 
                 {{-- Card 1: Informasi Permintaan --}}
-                <section class="td-card">
+                <section class="td-card td-fade-up">
 
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                        <h4 class="fw-bold mb-0">{{ $consultation->topic }}</h4>
+                        <h4 class="fw-bold mb-0 td-reveal-words">{{ $consultation->topic }}</h4>
 
                         <span class="td-status-pill td-status-pill--{{ $status['pill'] }}">
                             {{ $status['label'] }}
@@ -216,68 +216,70 @@
                 </section>
 
                 {{-- Card 2: Materi yang Dibagikan --}}
-                <section class="td-card">
+                <section class="td-card td-fade-up">
 
                     <span class="td-section-eyebrow mb-1">PERSETUJUAN PRIVASI</span>
-                    <h5 class="fw-bold mb-1">Informasi yang Dibagikan</h5>
+                    <h5 class="fw-bold mb-1 td-reveal-words">Informasi yang Dibagikan</h5>
                     <p class="text-td-muted small mb-4">
                         Materi di bawah ini adalah informasi yang secara eksplisit kamu setujui untuk dibagikan.
                     </p>
 
-                    {{-- Materi Jurnal --}}
-                    @if ($consultation->share_journal && $consultation->journal)
-                        <div class="td-shared-material-box td-shared-material-box--active mb-3">
-                            <span class="td-status-pill td-status-pill--success mb-2">
-                                Jurnal Disetujui
-                            </span>
+                    <div class="td-stagger-group">
+                        {{-- Materi Jurnal --}}
+                        @if ($consultation->share_journal && $consultation->journal)
+                            <div class="td-shared-material-box td-shared-material-box--active mb-3 td-stagger-item">
+                                <span class="td-status-pill td-status-pill--success mb-2">
+                                    Jurnal Disetujui
+                                </span>
 
-                            <h6 class="fw-bold mb-2">
-                                {{ $consultation->journal->title ?: 'Catatan Pribadi' }}
-                            </h6>
+                                <h6 class="fw-bold mb-2">
+                                    {{ $consultation->journal->title ?: 'Catatan Pribadi' }}
+                                </h6>
 
-                            <div class="text-td-muted small" style=white-space: pre-wrap; line-height: 1.85;">
-                                {{ $consultation->journal->content }}</div>
-                        </div>
-                    @else
-                        <div class="td-shared-material-box mb-3">
-                            <p class="small text-td-muted mb-0">
-                                Jurnal tidak dibagikan pada sesi ini.
-                            </p>
-                        </div>
-                    @endif
+                                <div class="text-td-muted small" style="white-space: pre-wrap; line-height: 1.85;">
+                                    {{ $consultation->journal->content }}</div>
+                            </div>
+                        @else
+                            <div class="td-shared-material-box mb-3 td-stagger-item">
+                                <p class="small text-td-muted mb-0">
+                                    Jurnal tidak dibagikan pada sesi ini.
+                                </p>
+                            </div>
+                        @endif
 
-                    {{-- Materi AI Reflection --}}
-                    @if ($consultation->share_ai_reflection && $consultation->aiReflection)
-                        <div class="td-shared-material-box td-shared-material-box--active">
-                            <span class="td-status-pill td-status-pill--success mb-3">
-                                Refleksi AI Disetujui
-                            </span>
+                        {{-- Materi AI Reflection --}}
+                        @if ($consultation->share_ai_reflection && $consultation->aiReflection)
+                            <div class="td-shared-material-box td-shared-material-box--active td-stagger-item">
+                                <span class="td-status-pill td-status-pill--success mb-3">
+                                    Refleksi AI Disetujui
+                                </span>
 
-                            @if ($consultation->aiReflection->summary)
-                                <div class="mb-3">
-                                    <h6 class="fw-bold small text-td-primary mb-1">Ringkasan Cerita</h6>
-                                    <p class="small mb-0" style="line-height: 1.75;">
-                                        {{ $consultation->aiReflection->summary }}
-                                    </p>
-                                </div>
-                            @endif
+                                @if ($consultation->aiReflection->summary)
+                                    <div class="mb-3">
+                                        <h6 class="fw-bold small text-td-primary mb-1">Ringkasan Cerita</h6>
+                                        <p class="small mb-0" style="line-height: 1.75;">
+                                            {{ $consultation->aiReflection->summary }}
+                                        </p>
+                                    </div>
+                                @endif
 
-                            @if ($consultation->aiReflection->emotional_insight)
-                                <div>
-                                    <h6 class="fw-bold small text-td-primary mb-1">Insight Emosional</h6>
-                                    <p class="small mb-0" style="line-height: 1.75;">
-                                        {{ $consultation->aiReflection->emotional_insight }}
-                                    </p>
-                                </div>
-                            @endif
-                        </div>
-                    @else
-                        <div class="td-shared-material-box">
-                            <p class="small text-td-muted mb-0">
-                                Refleksi AI tidak dibagikan pada sesi ini.
-                            </p>
-                        </div>
-                    @endif
+                                @if ($consultation->aiReflection->emotional_insight)
+                                    <div>
+                                        <h6 class="fw-bold small text-td-primary mb-1">Insight Emosional</h6>
+                                        <p class="small mb-0" style="line-height: 1.75;">
+                                            {{ $consultation->aiReflection->emotional_insight }}
+                                        </p>
+                                    </div>
+                                @endif
+                            </div>
+                        @else
+                            <div class="td-shared-material-box td-stagger-item">
+                                <p class="small text-td-muted mb-0">
+                                    Refleksi AI tidak dibagikan pada sesi ini.
+                                </p>
+                            </div>
+                        @endif
+                    </div>
 
                     <p class="text-td-muted small mt-3 mb-0">
                         Persetujuan berbagi materi pada permintaan ini tidak mengubah pengaturan privasi jurnal aslimu.
@@ -289,7 +291,7 @@
 
             {{-- Kolom Kanan: Profil Konselor --}}
             <div class="col-lg-4 d-flex flex-column gap-4">
-                <aside class="td-card">
+                <aside class="td-card td-fade-up">
                     <div class="d-flex align-items-center gap-3 mb-3">
                         @if ($consultation->counselor?->photo_path)
                             <img src="{{ \Illuminate\Support\Facades\Storage::url($consultation->counselor->photo_path) }}"
@@ -333,7 +335,7 @@
                 @endphp
 
                 @if ($canCancel)
-                    <aside class="td-card">
+                    <aside class="td-card td-fade-up">
                         <span class="td-section-eyebrow mb-1">KENDALI SESI</span>
                         <h6 class="fw-bold mb-2">Batalkan Pengajuan?</h6>
                         <p class="text-td-muted small mb-3" style="line-height: 1.7;">
